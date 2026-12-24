@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="NotRick Manga Translator Software — a digital software tool that helps you translate dialogue in comics and manga you legally own. One-time payment of $3.90 USD.">
+<link rel="icon" href="data:,">
+<title>NotRick — Manga Translator Software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#eef1f5;
+  --ink:#151a22; --muted:#596372; --line:#dde2ea;
+  --accent:#d9481f; --accent-ink:#ffffff; --accent-soft:#fdeee8;
+  --teal:#0d7377; --teal-soft:#e2f2f1;
+  --panel:#ffffff; --panel-ink:#151a22;
+  --shadow:0 18px 44px rgba(21,26,34,.12);
+  --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d1015; --surface:#161b23; --surface-2:#1d242f;
+    --ink:#eef1f6; --muted:#a6b0bf; --line:#2a323f;
+    --accent:#ff6b3d; --accent-ink:#1a0d07; --accent-soft:#33201a;
+    --teal:#3ec6c9; --teal-soft:#16302f;
+    --shadow:0 18px 44px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16.5px;line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;line-height:1.12;letter-spacing:-.015em;margin:0}
+p{margin:0}
+a{color:var(--teal)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:26px;min-height:64px}
+.brand{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;padding:8px 0}
+.brand .mark{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:.95rem;font-weight:800;line-height:1;flex:none;white-space:nowrap}
+.brand .mark span{color:var(--accent)}
+.nav nav{margin-left:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 12px;border-radius:9px}
+.nav nav a:hover{color:var(--ink);background:var(--surface-2)}
+.nav .buy{background:var(--accent);color:var(--accent-ink)!important;padding:10px 18px;border-radius:999px}
+.nav .buy:hover{background:var(--accent);filter:brightness(1.07)}
+@media(max-width:720px){.nav nav a:not(.buy){display:none}.nav{gap:10px}}
+
+/* hero */
+.hero{padding:64px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero{padding:40px 0 44px}}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.hero h1{font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800}
+.hero h1 .hl{color:var(--accent)}
+.lede{margin-top:20px;font-size:1.14rem;color:var(--muted);max-width:34em}
+.lede strong{color:var(--ink)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 26px;border-radius:999px;font-weight:800;text-decoration:none;border:1px solid transparent;transition:filter .15s,background .15s}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{background:var(--surface-2)}
+.price-note{font-family:"IBM Plex Mono",monospace;font-size:.88rem;color:var(--muted)}
+.price-note b{color:var(--ink);font-size:1.05rem}
+.hero-points{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px;color:var(--muted);font-weight:600;font-size:.98rem}
+.hero-points li{display:flex;gap:10px;align-items:flex-start}
+.hero-points svg{flex:none;margin-top:4px}
+
+/* demo panel */
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.demo-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.dot:nth-child(1){background:#e05b4b}.dot:nth-child(2){background:#e8b23a}.dot:nth-child(3){background:#4caf7d}
+.demo-bar .title{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);margin-left:8px}
+.demo-body{padding:18px}
+.page{background:var(--panel);border:2px solid var(--panel-ink);border-radius:6px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.frame{position:relative;border:2px solid var(--panel-ink);border-radius:3px;min-height:190px;overflow:hidden;background:#fdfdf8}
+.frame.wide{grid-column:1/-1;min-height:150px}
+.frame .scene{position:absolute;inset:0}
+.bubble{
+  position:absolute;background:#fff;color:#151a22;border:2px solid #151a22;border-radius:50%;
+  padding:12px 16px;font-weight:700;font-size:.92rem;line-height:1.3;text-align:center;
+  max-width:78%;box-shadow:2px 3px 0 rgba(21,26,34,.18);
+  transition:opacity .18s ease;
+}
+.bubble small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#8a93a3;margin-bottom:3px}
+.bubble::after{content:"";position:absolute;width:14px;height:14px;background:#fff;border-right:2px solid #151a22;border-bottom:2px solid #151a22;transform:rotate(45deg);bottom:-9px;left:34%}
+.b1{top:14px;left:12px}
+.b2{top:16px;right:12px}
+.b3{top:16px;left:50%;transform:translateX(-50%);border-radius:26px}
+.demo-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:.9rem;padding:9px 18px;min-height:40px;border-radius:999px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.demo-caption{font-size:.85rem;color:var(--muted)}
+
+/* sections */
+section.block{padding:56px 0}
+section.block.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:44em;margin-bottom:36px}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:800}
+.sec-head p{margin-top:12px;color:var(--muted);font-size:1.05rem}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.step{padding:28px}
+.step+.step{border-left:1px solid var(--line)}
+@media(max-width:820px){.step+.step{border-left:0;border-top:1px solid var(--line)}}
+.step .num{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent);font-size:.9rem}
+.step h3{font-size:1.15rem;margin:12px 0 8px}
+.step p{color:var(--muted);font-size:.98rem}
+
+.features{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.features{grid-template-columns:1fr}}
+.feature{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+section.alt .feature{background:var(--bg)}
+.feature .icon{width:42px;height:42px;border-radius:11px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;margin-bottom:16px}
+.feature h3{font-size:1.12rem;margin-bottom:8px}
+.feature p{color:var(--muted);font-size:.98rem}
+
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.scope{grid-template-columns:1fr}}
+.scope-card{border-radius:var(--radius);padding:28px;border:1px solid var(--line);background:var(--surface)}
+.scope-card.no{background:var(--accent-soft);border-color:transparent}
+.scope-card h3{font-size:1.15rem;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.scope-card ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;color:var(--muted);font-size:.99rem}
+.scope-card li{display:flex;gap:10px;align-items:flex-start}
+.scope-card li svg{flex:none;margin-top:4px}
+.scope-card li b{color:var(--ink)}
+
+/* pricing */
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+@media(max-width:900px){.pricing-grid{grid-template-columns:1fr;gap:36px}}
+.price-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:34px;box-shadow:var(--shadow)}
+.price-card .plan{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.price-line{display:flex;align-items:baseline;gap:12px;margin:14px 0 4px;flex-wrap:wrap}
+.price-line .amount{font-family:"Archivo",sans-serif;font-size:3.4rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.price-line .per{color:var(--muted);font-weight:700}
+.price-sub{color:var(--muted);font-size:.97rem}
+.price-card ul{list-style:none;margin:24px 0;padding:22px 0 0;border-top:1px solid var(--line);display:grid;gap:12px;color:var(--muted);font-weight:600;font-size:.99rem}
+.price-card li{display:flex;gap:10px;align-items:flex-start}
+.price-card li svg{flex:none;margin-top:4px}
+.price-card .btn{width:100%}
+.price-fine{margin-top:16px;font-size:.86rem;color:var(--muted);text-align:center}
+.pricing-copy h2{font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:800}
+.pricing-copy p{margin-top:14px;color:var(--muted);font-size:1.05rem}
+.pricing-copy .refund-badge{margin-top:24px;display:flex;gap:14px;align-items:flex-start;background:var(--teal-soft);border-radius:14px;padding:18px 20px}
+.pricing-copy .refund-badge svg{flex:none;margin-top:2px;color:var(--teal)}
+.pricing-copy .refund-badge p{margin:0;color:var(--ink);font-size:.98rem}
+
+/* faq */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:800;font-size:1.05rem;padding:20px 4px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"IBM Plex Mono",monospace;font-size:1.3rem;color:var(--accent);flex:none}
+details[open] summary::after{content:"–"}
+details .answer{padding:0 4px 22px;color:var(--muted);max-width:46em}
+
+/* contact */
+.contact-card{background:var(--ink);color:var(--bg);border-radius:22px;padding:40px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+@media(max-width:820px){.contact-card{grid-template-columns:1fr;padding:30px 24px}}
+.contact-card h2{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:800}
+.contact-card p{margin-top:12px;opacity:.78}
+.contact-actions{display:grid;gap:12px}
+.mail-line{display:flex;gap:10px;flex-wrap:wrap}
+.mail-line a.mail{flex:1;min-width:0;overflow-wrap:anywhere;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 18px;border-radius:12px;background:var(--bg);color:var(--ink);font-weight:800;text-decoration:none;font-size:.98rem}
+.copy-btn{min-height:50px;padding:12px 20px;border-radius:12px;border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);background:transparent;color:var(--bg);font-weight:800}
+.copy-btn:hover{background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.contact-note{font-size:.88rem;opacity:.7}
+
+/* legal */
+.legal{padding:56px 0 8px}
+.legal-nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.legal-nav a{padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:700;font-size:.93rem}
+.legal-nav a:hover{background:var(--surface-2)}
+.legal-doc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px;margin-top:22px;scroll-margin-top:84px}
+@media(max-width:640px){.legal-doc{padding:26px 20px}}
+.legal-doc h2{font-size:1.55rem;font-weight:800}
+.legal-doc .updated{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--muted);margin:8px 0 22px}
+.legal-doc h3{font-size:1.05rem;margin:26px 0 8px}
+.legal-doc p,.legal-doc li{color:var(--muted);font-size:.99rem}
+.legal-doc p+p{margin-top:10px}
+.legal-doc ul{margin:8px 0 0;padding-left:22px;display:grid;gap:6px}
+.legal-doc b,.legal-doc strong{color:var(--ink)}
+
+footer.site{margin-top:64px;border-top:1px solid var(--line);padding:40px 0 48px}
+.foot{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+.foot .brand{padding:0}
+.foot p{color:var(--muted);font-size:.92rem;margin-top:10px;max-width:26em}
+.foot nav{display:flex;gap:4px;flex-wrap:wrap}
+.foot nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.94rem;padding:10px 12px;border-radius:9px}
+.foot nav a:hover{color:var(--ink);background:var(--surface-2)}
+.copyright{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="NotRick home"><span class="mark">N<span>.</span></span>NotRick</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a class="buy" href="#pricing">Buy — $3.90</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">NotRick · Manga Translator Software</p>
+        <h1>Read the dialogue.<br><span class="hl">In your language.</span></h1>
+        <p class="lede">NotRick is a <strong>digital software tool</strong> that helps you translate the dialogue in manga and comic pages <strong>you legally own</strong> — detecting speech-bubble text, translating it, and presenting the translation back on the page so you can keep reading.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#pricing">Get NotRick — $3.90</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <p class="price-note" style="margin-top:16px"><b>$3.90 USD</b> · one-time payment · no subscription</p>
+        <ul class="hero-points">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Software only — no manga, comics, or content library is sold or provided</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Works on pages from your own legally obtained collection</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>14-day refund policy</li>
+        </ul>
+      </div>
+
+      <div class="demo" aria-label="Illustrative example of dialogue translation">
+        <div class="demo-bar" aria-hidden="true">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="title">notrick — page preview</span>
+        </div>
+        <div class="demo-body">
+          <div class="page" aria-hidden="true">
+            <div class="frame">
+              <svg class="scene" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice">
+                <rect width="200" height="190" fill="#eaf3fb"/>
+                <circle cx="158" cy="42" r="20" fill="#f4c95d"/>
+                <path d="M0 190 L62 96 L112 160 L146 108 L200 190 Z" fill="#9db8a4"/>
+                <path d="M0 190 L62 96 L86 130 L40 190 Z" fill="#7d9c87"/>
+                <circle cx="66" cy="150" r="9" fill="#2b3442"/>
+                <path d="M66 159 L58 184 M66 159 L76 182 M66 166 L50 156 M66 166 L84 154" stroke="#2b3442" stroke-width="5" stroke-linecap="round" fill="none"/>
+              </svg>
+              <div class="bubble b1" data-original="行こう！" data-translated="Let's go!"><small>Dialogue</small><span>行こう！</span></div>
+            </div>
+            <div class="frame">
+              <svg class="scene" viewBox="0 0 200 190" preserveAspectRatio="xMidYMid slice">
+                <rect width="200" height="190" fill="#fdf0e4"/>
+                <path d="M0 190 L0 128 L200 108 L200 190 Z" fill="#d9b48f"/>
+                <rect x="22" y="52" width="52" height="84" fill="#b8c4d4"/>
+                <rect x="132" y="38" width="46" height="98" fill="#a7b6c9"/>
+                <g fill="#eef3f9"><rect x="32" y="64" width="12" height="14"/><rect x="52" y="64" width="12" height="14"/><rect x="32" y="90" width="12" height="14"/><rect x="52" y="90" width="12" height="14"/><rect x="144" y="52" width="12" height="14"/><rect x="144" y="78" width="12" height="14"/></g>
+                <circle cx="104" cy="146" r="9" fill="#2b3442"/>
+                <path d="M104 155 L98 182 M104 155 L112 180 M104 162 L88 150 M104 162 L122 148" stroke="#2b3442" stroke-width="5" stroke-linecap="round" fill="none"/>
+              </svg>
+              <div class="bubble b2" data-original="待って！" data-translated="Wait for me!"><small>Dialogue</small><span>待って！</span></div>
+            </div>
+            <div class="frame wide">
+              <svg class="scene" viewBox="0 0 420 150" preserveAspectRatio="xMidYMid slice">
+                <rect width="420" height="150" fill="#e9f4ef"/>
+                <path d="M0 150 L90 70 L180 128 L260 58 L420 150 Z" fill="#8fb5a3"/>
+                <circle cx="52" cy="36" r="16" fill="#f4c95d"/>
+                <g stroke="#5d7d6d" stroke-width="4" stroke-linecap="round"><path d="M330 118 v-26 M318 104 l12-14 12 14"/><path d="M366 126 v-22 M356 114 l10-12 10 12"/></g>
+              </svg>
+              <div class="bubble b3" data-original="もうすぐ着くよ。" data-translated="We're almost there."><small>Dialogue</small><span>もうすぐ着くよ。</span></div>
+            </div>
+          </div>
+          <div class="demo-controls">
+            <div class="seg" role="group" aria-label="Preview language">
+              <button type="button" id="btn-original" aria-pressed="true">Original</button>
+              <button type="button" id="btn-translated" aria-pressed="false">Translated</button>
+            </div>
+            <p class="demo-caption">Illustrative example with original artwork and text created for this page.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="block alt" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How it works</h2>
+        <p>You bring the pages; NotRick helps with the words. The software is a translation aid for personal reading — it does not supply, host, or distribute any manga or comic content.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <p class="num">STEP 01</p>
+          <h3>Open your own pages</h3>
+          <p>Load page images from manga or comics you have legally purchased or otherwise have the right to use.</p>
+        </div>
+        <div class="step">
+          <p class="num">STEP 02</p>
+          <h3>Translate the dialogue</h3>
+          <p>NotRick detects text in speech bubbles and captions, then translates it into your chosen target language.</p>
+        </div>
+        <div class="step">
+          <p class="num">STEP 03</p>
+          <h3>Read in place</h3>
+          <p>The translation is presented on the page, in context, so you can follow the story panel by panel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What the software does</h2>
+        <p>A focused tool for one job: making foreign-language dialogue in your own comics readable.</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+          <h3>Speech-bubble text detection</h3>
+          <p>Finds dialogue inside speech bubbles and caption boxes, so you don't have to type lines out by hand or guess where one sentence ends and the next begins.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></div>
+          <h3>Dialogue translation</h3>
+          <p>Translates the detected text into your target language, keeping each line attached to the panel and speaker it belongs to.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
+          <h3>On-page presentation</h3>
+          <p>Shows the translation over the page in reading position, so your eyes stay on the artwork instead of switching between apps.</p>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Built for lawful personal use</h3>
+          <p>Designed for readers translating material they own. NotRick provides no pirated content and no access to third-party libraries — see our Acceptable Use Policy below.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCOPE -->
+  <section class="block alt" id="scope">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Exactly what you are — and aren't — buying</h2>
+        <p>Plain terms, up front, so there are no surprises after checkout.</p>
+      </div>
+      <div class="scope">
+        <div class="scope-card">
+          <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg>Included</h3>
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>A license to use the NotRick Manga Translator Software</b> for your personal, non-commercial reading.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Digital delivery</b> of the software after your payment is confirmed.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Email support</b> for purchase, delivery, and software questions.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>A 14-day refund window</b> if the software isn't right for you.</span></li>
+          </ul>
+        </div>
+        <div class="scope-card no">
+          <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>Not included</h3>
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span><b>No manga, comics, books, or chapters</b> of any kind. We sell software, not content.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span><b>No subscription or access</b> to any third-party content library or streaming service.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span><b>No rights</b> to any third-party work. You must use content you legally own or are licensed to use.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span><b>No permission to redistribute</b> translated pages or other derivative copies of copyrighted works.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="block" id="pricing">
+    <div class="wrap pricing-grid">
+      <div class="pricing-copy">
+        <h2>One price. Pay once.</h2>
+        <p>NotRick is sold as a single one-time purchase — there is no subscription, no recurring billing, and no renewal to remember to cancel.</p>
+        <p>Checkout is completed securely through our authorized payment partner. Depending on your location, applicable taxes may be calculated and added at checkout by the payment partner.</p>
+        <div class="refund-badge">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <p><b>14-day refund policy.</b> If NotRick doesn't work for you, email us within 14 days of purchase for a full refund. See the <a href="#refund">Refund Policy</a> below.</p>
+        </div>
+      </div>
+      <div class="price-card">
+        <p class="plan">NotRick Manga Translator Software</p>
+        <div class="price-line">
+          <span class="amount">$3.90</span>
+          <span class="per">USD · one-time payment</span>
+        </div>
+        <p class="price-sub">A single payment for a personal-use software license. No subscription.</p>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Personal-use license for the software</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Digital delivery after payment confirmation</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Email support included</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>14-day money-back guarantee</li>
+        </ul>
+        <a class="btn btn-primary" href="mailto:zhuxiaolonggt@gmail.com?subject=NotRick%20Manga%20Translator%20%E2%80%94%20purchase%20(%243.90)">Buy NotRick — $3.90</a>
+        <p class="price-fine">Questions before buying? Email <a href="mailto:zhuxiaolonggt@gmail.com">zhuxiaolonggt@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Does NotRick provide manga or comics to read?</summary>
+          <p class="answer">No. NotRick is software only. We do not sell, host, stream, or distribute any manga, comics, books, or chapters, and the purchase does not include access to any content library. You use the software with pages from your own legally obtained collection.</p>
+        </details>
+        <details>
+          <summary>What content can I translate with it?</summary>
+          <p class="answer">Content you legally own or otherwise have the right to use for personal reading. You are responsible for making sure your use complies with copyright law and the terms of wherever you obtained the content. Translating a work does not give you the right to publish or redistribute it.</p>
+        </details>
+        <details>
+          <summary>Is this a subscription?</summary>
+          <p class="answer">No. NotRick costs <b>$3.90 USD as a one-time payment</b>. There is no recurring billing and nothing to cancel.</p>
+        </details>
+        <details>
+          <summary>How do I receive the software?</summary>
+          <p class="answer">Delivery is digital. After your payment is confirmed by our payment partner, you will receive delivery instructions for the software. If anything goes wrong with delivery, email us at <a href="mailto:zhuxiaolonggt@gmail.com">zhuxiaolonggt@gmail.com</a> and we will help.</p>
+        </details>
+        <details>
+          <summary>What if it doesn't work for me?</summary>
+          <p class="answer">You can request a full refund within <b>14 days of purchase</b> by emailing <a href="mailto:zhuxiaolonggt@gmail.com">zhuxiaolonggt@gmail.com</a> with your order details. See the <a href="#refund">Refund Policy</a> for the full terms.</p>
+        </details>
+        <details>
+          <summary>How do I get support?</summary>
+          <p class="answer">Email <a href="mailto:zhuxiaolonggt@gmail.com">zhuxiaolonggt@gmail.com</a> with a description of the issue and, for purchase questions, your order confirmation details. Please do not send payment card details by email.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <h2>Talk to a human</h2>
+          <p>Questions about the software, your order, delivery, refunds, or reporting misuse — email us and include your order details if you have them.</p>
+        </div>
+        <div class="contact-actions">
+          <div class="mail-line">
+            <a class="mail" href="mailto:zhuxiaolonggt@gmail.com">zhuxiaolonggt@gmail.com</a>
+            <button type="button" class="copy-btn" id="copy-email">Copy</button>
+          </div>
+          <p class="contact-note" id="copy-status" role="status">Support, refunds, and abuse reports: zhuxiaolonggt@gmail.com</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEGAL -->
+  <section class="legal wrap" id="legal" aria-label="Legal documents">
+    <div class="sec-head" style="margin-bottom:8px">
+      <h2>Legal</h2>
+      <p>The full terms that apply to NotRick and this website.</p>
+    </div>
+    <nav class="legal-nav" aria-label="Legal documents">
+      <a href="#terms">Terms of Service</a>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#refund">Refund Policy</a>
+      <a href="#aup">Acceptable Use Policy</a>
+    </nav>
+
+    <article class="legal-doc" id="terms">
+      <h2>Terms of Service</h2>
+      <p class="updated">Last updated: December 24, 2026</p>
+      <p>These Terms of Service ("Terms") govern your purchase and use of the NotRick Manga Translator Software (the "Software") and this website, operated by NotRick ("we", "us", "our"). By purchasing or using the Software, you agree to these Terms.</p>
+
+      <h3>1. The product</h3>
+      <p>NotRick is a digital software tool that helps translate dialogue text in manga and comic page images that you provide. <strong>We sell software only.</strong> We do not sell, host, stream, distribute, or provide access to any manga, comics, books, chapters, or other third-party content, and no such content is included in your purchase.</p>
+
+      <h3>2. Price and payment</h3>
+      <p>The Software is sold for a <strong>one-time payment of $3.90 USD</strong>. It is not a subscription and does not renew. Payments are processed by our authorized third-party payment partner, which may calculate and add applicable taxes depending on your location. Your payment is subject to the payment partner's terms in addition to these Terms.</p>
+
+      <h3>3. License</h3>
+      <p>Subject to these Terms and payment of the purchase price, we grant you a personal, non-exclusive, non-transferable, revocable license to install and use the Software for your own personal, non-commercial reading. You may not copy, redistribute, resell, rent, sublicense, or share the Software or your license, and you may not reverse-engineer the Software except to the extent such restriction is prohibited by applicable law.</p>
+
+      <h3>4. Your content and your responsibilities</h3>
+      <p>You may only use the Software with content you legally own or otherwise have the right to use. You are solely responsible for the content you process with the Software and for ensuring your use complies with copyright and other applicable laws. Using the Software does not grant you any rights in third-party works, and you must not publish, distribute, or sell translated pages or other derivative works based on content you do not own.</p>
+
+      <h3>5. Acceptable use</h3>
+      <p>Your use of the Software must comply with our <a href="#aup">Acceptable Use Policy</a>, which forms part of these Terms. We may suspend or terminate your license if you violate these Terms or the Acceptable Use Policy.</p>
+
+      <h3>6. Delivery</h3>
+      <p>The Software is delivered digitally after payment confirmation. If you do not receive delivery, or delivery fails, contact us at <a href="mailto:zhuxiaolonggt@gmail.com">zhuxiaolonggt@gmail.com</a> with your order details.</p>
+
+      <h3>7. Refunds</h3>
+      <p>Refunds are governed by our <a href="#refund">Refund Policy</a>, including a 14-day money-back period from the date of purchase.</p>
+
+      <h3>8. Translation accuracy</h3>
+      <p>Machine translation is imperfect. Translations produced by the Software may contain errors, omissions, or mistranslations, and are provided as a reading aid only. We do not guarantee the accuracy, completeness, or suitability of any translation for any particular purpose.</p>
+
+      <h3>9. Intellectual property</h3>
+      <p>The Software, this website, and their design, text, and branding are owned by NotRick or its licensors and are protected by intellectual property laws. All third-party names and works referenced remain the property of their respective owners; no affiliation or endorsement is implied.</p>
+
+      <h3>10. Disclaimer and limitation of liability</h3>
+      <p>The Software is provided "as is" and "as available", without warranties of any kind, express or implied, to the fullest extent permitted by law. To the fullest extent permitted by law, our total liability arising out of or relating to the Software or these Terms will not exceed the amount you paid for the Software. Nothing in these Terms limits liability that cannot be limited under applicable law, including your statutory consumer rights.</p>
+
+      <h3>11. Changes</h3>
+      <p>We may update these Terms from time to time. The version published on this page at the time of your purchase applies to that purchase. Continued use of the Software after an update takes effect constitutes acceptance of the updated Terms.</p>
+
+      <h3>12. Contact</h3>
+      <p>Questions about these Terms: <a href="mailto:zhuxiaolonggt@gmail.com">zhuxiaolonggt@gmail.com</a>.</p>
+    </article>
+
+    <article class="legal-doc" id="privacy">
+      <h2>Privacy Policy</h2>
+      <p class="updated">Last updated: December 24, 2026</p>
+      <p>This Privacy Policy explains what information NotRick ("we", "us", "our") collects in connection with this website and the NotRick Manga Translator Software, and how we use it. We collect only what we need to sell and support the Software, and <strong>we do not sell your personal information</strong>.</p>
+
+      <h3>1. Information we collect</h3>
+      <ul>
+        <li><b>Order information.</b> When you buy the Software, our authorized payment partner processes your payment and provides us with order details such as your name, email address, order number, and purchase amount, so we can deliver the Software and support your purchase. We do not receive or store your full payment card details.</li>
+        <li><b>Support communications.</b> If you email us, we receive your email address and the contents of your message, including any order details you choose to include.</li>
+        <li><b>Content you process.</b> Depending on the features you use, page images or text you submit for translation may be processed as needed to provide the translation. You should only submit content you have the right to use.</li>
+        <li><b>Website basics.</b> This website does not use advertising trackers. Our hosting and payment providers may process standard technical information (such as IP address and browser type) as part of operating their services.</li>
+      </ul>
+
+      <h3>2. How we use information</h3>
+      <ul>
+        <li>To process your order, deliver the Software, and provide support;</li>
+        <li>To handle refund requests and payment disputes;</li>
+        <li>To respond to abuse reports and enforce our Terms and Acceptable Use Policy;</li>
+        <li>To comply with legal, tax, and accounting obligations.</li>
+      </ul>
+
+      <h3>3. Sharing</h3>
+      <p>We share information only with service providers that help us operate — principally our payment partner and the providers that host this website and our email — and only as needed for those purposes. We may also disclose information if required by law or to protect our rights, users, or the public. We do not sell or rent personal information to third parties for marketing.</p>
+
+      <h3>4. Retention</h3>
+      <p>We keep order and support records for as long as needed to support your purchase and meet legal, tax, and accounting requirements, after which they are deleted or anonymized.</p>
+
+      <h3>5. Your rights</h3>
+      <p>Depending on where you live, you may have rights to access, correct, or delete your personal information, or to object to certain processing. To exercise these rights, email <a href="mailto:zhuxiaolonggt@gmail.com">zhuxiaolonggt@gmail.com</a>. We may need to verify your identity and may retain information we are legally required to keep.</p>
+
+      <h3>6. Children</h3>
+      <p>The Software is not directed at children, and we do not knowingly collect personal information from children. If you believe a child has provided us personal information, contact us and we will delete it.</p>
+
+      <h3>7. Changes and contact</h3>
+      <p>We may update this policy from time to time; the current version will always be published on this page. Privacy questions: <a href="mailto:zhuxiaolonggt@gmail.com">zhuxiaolonggt@gmail.com</a>.</p>
+    </article>
+
+    <article class="legal-doc" id="refund">
+      <h2>Refund Policy</h2>
+      <p class="updated">Last updated: December 24, 2026</p>
+      <p>We want you to be confident buying NotRick. This policy explains when and how you can get your money back.</p>
+
+      <h3>1. 14-day money-back guarantee</h3>
+      <p>If you are not satisfied with the NotRick Manga Translator Software for any reason, you may request a <strong>full refund within 14 days of your purchase date</strong>. No explanation is required, although telling us what went wrong helps us improve.</p>
+
+      <h3>2. How to request a refund</h3>
+      <p>Email <a href="mailto:zhuxiaolonggt@gmail.com">zhuxiaolonggt@gmail.com</a> from the email address used for your purchase, and include your order number or order confirmation details. Please do not send payment card details by email.</p>
+
+      <h3>3. How refunds are paid</h3>
+      <p>Approved refunds are issued to your original payment method through our payment partner. Once we approve a refund, the time it takes to appear depends on your bank or payment provider. After a refund is issued, your license to use the Software ends and you must stop using and delete copies of the Software.</p>
+
+      <h3>4. After 14 days</h3>
+      <p>Refund requests made more than 14 days after purchase are reviewed case by case. If the Software was never delivered, was materially defective, or the charge was unauthorized or duplicated, contact us regardless of timing and we will make it right. Nothing in this policy limits any refund or withdrawal rights you have under applicable consumer law.</p>
+
+      <h3>5. Abuse</h3>
+      <p>We may decline refund requests that are fraudulent or part of a pattern of abuse (for example, repeated purchase-and-refund cycles), to the extent permitted by law.</p>
+    </article>
+
+    <article class="legal-doc" id="aup">
+      <h2>Acceptable Use Policy</h2>
+      <p class="updated">Last updated: December 24, 2026</p>
+      <p>This Acceptable Use Policy ("AUP") applies to the NotRick Manga Translator Software and this website. It forms part of our <a href="#terms">Terms of Service</a>. NotRick is a translation tool for content you legally own; it must not be used to create, process, or distribute harmful or unlawful material.</p>
+
+      <h3>1. Prohibited content and uses</h3>
+      <p>You must not use the Software to process, create, translate, or distribute any of the following:</p>
+      <ul>
+        <li><b>Sexually explicit or pornographic content</b>, including any sexual content involving minors or non-consensual sexual content — this is strictly prohibited without exception;</li>
+        <li><b>Content that endangers or exploits children</b>, including child sexual abuse material (CSAM) or any material that sexualizes, grooms, or harms minors;</li>
+        <li><b>Violent or extremist content</b> that praises, promotes, or facilitates violence, terrorism, or self-harm;</li>
+        <li><b>Hateful or harassing content</b> that attacks, dehumanizes, or threatens people based on race, ethnicity, nationality, religion, gender, sexual orientation, disability, or other protected characteristics;</li>
+        <li><b>Deepfakes and impersonation</b> — content that impersonates a real person, misattributes statements to them, or is designed to deceive others about identity or authorship;</li>
+        <li><b>Infringing content</b> — manga, comics, or other works you do not own or have the right to use, including pirated material, and any redistribution or sale of translated or derivative copies of copyrighted works;</li>
+        <li><b>Other unlawful content or activity</b>, including fraud, spam, malware, unauthorized access to systems, or anything that violates applicable law.</li>
+      </ul>
+
+      <h3>2. Your responsibility</h3>
+      <p>You are responsible for the content you choose to process with the Software and for how you use its output. The fact that the Software can translate a page does not make that use lawful or permitted.</p>
+
+      <h3>3. Enforcement</h3>
+      <p>We may suspend or terminate your license, without refund, if you violate this AUP. Where we become aware of illegal content — in particular any content involving the sexual exploitation of children — we will report it to the appropriate authorities as required by law.</p>
+
+      <h3>4. Reporting abuse</h3>
+      <p>If you believe NotRick is being used in violation of this policy, or you need to report infringing or harmful content connected with our Software, email <a href="mailto:zhuxiaolonggt@gmail.com">zhuxiaolonggt@gmail.com</a> with as much detail as you can, including relevant order information, URLs, or descriptions. We review every report.</p>
+    </article>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top"><span class="mark">N<span>.</span></span>NotRick</a>
+        <p>Manga Translator Software — a translation tool for comics and manga you legally own. Software only; no content is sold or provided.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing — $3.90</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <nav aria-label="Legal">
+        <a href="#terms">Terms of Service</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#refund">Refund Policy</a>
+        <a href="#aup">Acceptable Use Policy</a>
+      </nav>
+    </div>
+    <div class="copyright">
+      <span>© 2026 NotRick. All rights reserved.</span>
+      <span>Contact: <a href="mailto:zhuxiaolonggt@gmail.com">zhuxiaolonggt@gmail.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bubbles=document.querySelectorAll(".bubble");
+  var btnO=document.getElementById("btn-original");
+  var btnT=document.getElementById("btn-translated");
+  function setMode(translated){
+    bubbles.forEach(function(b){
+      var span=b.querySelector("span");
+      span.style.opacity="0";
+      setTimeout(function(){
+        span.textContent=translated?b.getAttribute("data-translated"):b.getAttribute("data-original");
+        span.style.opacity="1";
+      },140);
+    });
+    btnO.setAttribute("aria-pressed",String(!translated));
+    btnT.setAttribute("aria-pressed",String(translated));
+  }
+  btnO.addEventListener("click",function(){setMode(false);});
+  btnT.addEventListener("click",function(){setMode(true);});
+
+  var copyBtn=document.getElementById("copy-email");
+  var status=document.getElementById("copy-status");
+  copyBtn.addEventListener("click",function(){
+    var email="zhuxiaolonggt@gmail.com";
+    function done(ok){
+      status.textContent=ok?("Copied: "+email):("Email us at "+email);
+      copyBtn.textContent=ok?"Copied":"Copy";
+      setTimeout(function(){copyBtn.textContent="Copy";},2000);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(function(){done(true);},function(){done(false);});
+    }else{
+      var ta=document.createElement("textarea");
+      ta.value=email;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      var ok=false;
+      try{ok=document.execCommand("copy");}catch(e){ok=false;}
+      document.body.removeChild(ta);
+      done(ok);
+    }
+  });
+})();
+</script>
+</body>
+</html>
